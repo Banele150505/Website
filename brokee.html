@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brokers Investment Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2196f3;
+      --primary-dark: #0d8aee;
+      --secondary: #ff9800;
+      --danger: #e53935;
+      --success: #4caf50;
+      --dark-bg: #0e1a2b;
+      --dark-card: #1f324b;
+      --darker-card: #122b45;
+      --dark-border: #314a6e;
+      --text-light: #e0e0e0;
+      --text-lighter: #ffffff;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0e1a2b, #0c1523);
+      color: var(--text-light);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-attachment: fixed;
+    }
+    
+    /* Auth Page Styles */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    .platform-header {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .platform-header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: var(--text-lighter);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .platform-header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    .auth-container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .auth-box {
+      background: var(--dark-card);
+      border-radius: 15px;
+      padding: 35px;
+      width: 450px;
+      max-width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+      border: 1px solid var(--dark-border);
+    }
+    
+    .auth-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+    
+    .auth-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: var(--text-lighter);
+      font-size: 28px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .auth-box h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 14px 15px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      color: var(--text-light);
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+    }
+    
+    .password-container {
+      position: relative;
+    }
+    
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #8c98b3;
+    }
+    
+    .btn {
+      padding: 14px 20px;
+      background: var(--primary);
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      font-size: 18px;
+    }
+    
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+    }
+    
+    .btn-secondary {
+      background: var(--secondary);
+    }
+    
+    .btn-secondary:hover {
+      background: #ef6c00;
+      box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+    }
+    
+    .switch-auth {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 16px;
+    }
+    
+    .switch-auth a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .switch-auth a:hover {
+      text-decoration: underline;
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+    }
+    
+    .divider:before,
+    .divider:after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--dark-border);
+    }
+    
+    .divider span {
+      padding: 0 15px;
+      color: #8c98b3;
+    }
+    
+    .social-login {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+    
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      font-size: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .social-btn:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    
+    .feature-card {
+      background: var(--dark-card);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid var(--dark-border);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: var(--darker-card);
+    }
+    
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(33, 150, 243, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+      color: var(--primary);
+    }
+    
+    .feature-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: var(--text-lighter);
+    }
+    
+    .feature-card p {
+      opacity: 0.9;
+      line-height: 1.7;
+    }
+    
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 8px;
+      background: var(--success);
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transform: translateX(200%);
+      transition: transform 0.4s ease;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.error {
+      background: var(--danger);
+    }
+    
+    .password-strength {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .password-strength-meter {
+      height: 100%;
+      width: 0;
+      transition: width 0.3s ease;
+    }
+    
+    .strength-weak {
+      background: #e53935;
+    }
+    
+    .strength-medium {
+      background: #ff9800;
+    }
+    
+    .strength-strong {
+      background: #4caf50;
+    }
+    
+    .password-rules {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    .app-container {
+      display: none;
+      width: 100%;
+    }
+    
+    /* Platform Dashboard Styles */
+    header {
+      background: linear-gradient(to right, var(--darker-card), #1c3a5f);
+      padding: 20px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo i {
+      color: var(--primary);
+      font-size: 32px;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 16px;
+    }
+    
+    .user-balance {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      background: var(--darker-card);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    nav a:hover, nav a.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    main {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    section {
+      background: var(--dark-card);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    section:hover {
+      transform: translateY(-5px);
+    }
+    
+    h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: var(--text-lighter);
+      font-size: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--dark-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    h2 i {
+      color: var(--primary);
+    }
+    
+    h3 {
+      color: var(--text-lighter);
+      margin: 15px 0;
+      font-size: 20px;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .card {
+      background: linear-gradient(to bottom right, #294265, #1a2c4d);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    
+    .card .value {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--text-lighter);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    thead {
+      background: linear-gradient(to right, var(--darker-card), #203a5e);
+    }
+    
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--dark-border);
+    }
+    
+    th {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    
+    tr:hover {
+      background: rgba(33, 150, 243, 0.08);
+    }
+    
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    
+    .btn-danger {
+      background: var(--danger);
+    }
+    
+    .btn-danger:hover {
+      background: #c62828;
+      box-shadow: 0 4px 8px rgba(229, 57, 53, 0.3);
+    }
+    
+    .btn-success {
+      background: var(--success);
+    }
+    
+    .btn-success:hover {
+      background: #388e3c;
+      box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+    }
+    
+    form {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+    
+    .referral-box {
+      background: linear-gradient(to right, #1a3a5f, #0e2a4a);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .referral-link {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px 15px;
+      border-radius: 6px;
+      font-family: monospace;
+      min-width: 250px;
+    }
+    
+    .copy-btn {
+      background: var(--secondary);
+    }
+    
+    .plan-card {
+      background: linear-gradient(to bottom right, #1a3a5f, #0e2a4a);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      border-color: var(--primary);
+    }
+    
+    .plan-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(to bottom right, #1a3a5f, #0a2342);
+    }
+    
+    .plan-card h4 {
+      color: var(--text-lighter);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    
+    .plan-details {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+    
+    .plan-detail {
+      text-align: center;
+    }
+    
+    .plan-detail .label {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    .plan-detail .value {
+      font-weight: bold;
+      font-size: 18px;
+      color: var(--text-lighter);
+    }
+    
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    
+    .status-pending {
+      background: rgba(255, 152, 0, 0.2);
+      color: #ff9800;
+    }
+    
+    .status-approved {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4caf50;
+    }
+    
+    .owner-settings {
+      background: linear-gradient(to bottom, #1a3a5f, #0e2a4a);
+      border-left: 4px solid var(--secondary);
+    }
+    
+    .owner-settings h3 {
+      color: var(--secondary);
+    }
+    
+    .owner-field {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .owner-field label {
+      margin-bottom: 0;
+      font-weight: bold;
+      text-align: right;
+    }
+    
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .auth-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .platform-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      nav {
+        flex-direction: column;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 80px);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        padding: 20px;
+      }
+      
+      nav.show {
+        transform: translateX(0);
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      header {
+        padding: 15px 20px;
+      }
+      
+      .user-info {
+        display: none;
+      }
+      
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .referral-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .referral-link {
+        width: 100%;
+      }
+      
+      .owner-field {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      
+      .owner-field label {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Auth Container -->
+  <div class="container" id="authPage">
+    <div class="platform-header">
+      <h1><i class="fas fa-chart-line"></i> Brokers Investment Platform</h1>
+      <p>Secure, profitable investment solutions with daily returns. Join thousands of investors growing their wealth.</p>
+    </div>
+    
+    <div class="auth-container">
+      <!-- Login Form -->
+      <div class="auth-box">
+        <h2>Login to Your Account</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-container">
+              <input type="password" id="loginPassword" placeholder="Enter your password" required>
+              <span class="toggle-password" id="toggleLoginPassword">
+                <i class="fas fa-eye"></i>
+              </span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <input type="checkbox" id="rememberMe">
+                <label for="rememberMe" style="display: inline; margin-left: 8px;">Remember me</label>
+              </div>
+              <a href="#" style="color: var(--primary); text-decoration: none;">Forgot Password?</a>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn">
+            <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+          </button>
+          
+          <div class="divider">
+            <span>or continue with</span>
+          </div>
+          
+          <div class="social-login">
+            <div class="social-btn">
+              <i class="fab fa-google"></i>
+            </div>
+            <div class="social-btn">
+              <i class="fab fa-facebook-f"></i>
+            </div>
+            <div class="social-btn">
+              <i class="fab fa-apple"></i>
+            </div>
+          </div>
+        </form>
+        
+        <div class="switch-auth">
+          Don't have an account? <a href="#" id="showSignup">Sign up now</a>
+        </div>
+      </div>
+      
+      <!-- Signup Form -->
+      <div class="auth-box" id="signupBox" style="display: none;">
+        <h2>Create New Account</h2>
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="John Smith" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="your@email.com" required>
+            <small class="email-error" style="color: var(--danger); display: none;">Please enter a valid email address</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="signupPhone">Phone Number</label>
+            <input type="tel" id="signupPhone" placeholder="+27 123 456 7890" required>
+            <small class="phone-error" style="color: var(--danger); display: none;">Please enter a valid phone number</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <div class="password-container">
+              <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+              <span class="toggle-password" id="toggleSignupPassword">
+                <i class="fas fa-eye"></i>
+              </span>
+            </div>
+            <div class="password-strength">
+              <div class="password-strength-meter" id="passwordStrength"></div>
+            </div>
+            <div class="password-rules">
+              <small>Password must be 8-16 characters with 1 uppercase and 1 special character</small>
+            </div>
+            <small class="password-error" style="color: var(--danger); display: none;">Password must meet requirements</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="signupConfirmPassword">Confirm Password</label>
+            <div class="password-container">
+              <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+              <span class="toggle-password" id="toggleConfirmPassword">
+                <i class="fas fa-eye"></i>
+              </span>
+            </div>
+            <small class="confirm-error" style="color: var(--danger); display: none;">Passwords do not match</small>
+          </div>
+          
+          <div class="form-group">
+            <input type="checkbox" id="termsAgreement" required>
+            <label for="termsAgreement" style="display: inline; margin-left: 8px;">
+              I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn btn-secondary">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+        </form>
+        
+        <div class="switch-auth">
+          Already have an account? <a href="#" id="showLogin">Log in</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Bank-Level Security</h3>
+        <p>Your funds and personal information are protected with industry-leading security measures and encryption protocols.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Daily Returns</h3>
+        <p>Earn consistent daily returns on your investments with our proven trading strategies and portfolio management.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-hand-holding-usd"></i>
+        </div>
+        <h3>Instant Withdrawals</h3>
+        <p>Request withdrawals at any time and receive your funds within minutes to your preferred payment method.</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Notification Element -->
+  <div class="notification" id="notification">
+    Settings saved successfully!
+  </div>
+  
+  <!-- App Container (hidden until login) -->
+  <div class="app-container" id="appContainer">
+    <header>
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span id="platformName">Brokers Investment Platform</span>
+      </div>
+      <div class="user-info">
+        <div class="user-balance">
+          <i class="fas fa-user"></i> <span id="userEmail">investor@example.com</span>
+        </div>
+        <button class="btn btn-danger" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+      <button class="mobile-menu-btn" id="menuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </header>
+
+    <nav id="mainNav">
+      <a href="#dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="#plans"><i class="fas fa-coins"></i> Investment Plans</a>
+      <a href="#referral"><i class="fas fa-user-friends"></i> Referral Program</a>
+      <a href="#withdraw"><i class="fas fa-money-check"></i> Withdraw Funds</a>
+      <div id="adminNavItem" style="display: none;">
+        <a href="#admin"><i class="fas fa-user-shield"></i> Admin Panel</a>
+      </div>
+      <div id="ownerNavItem" style="display: none;">
+        <a href="#owner"><i class="fas fa-cog"></i> Owner Settings</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- USER DASHBOARD -->
+      <section id="dashboard">
+        <h2><i class="fas fa-wallet"></i> My Investment Portfolio</h2>
+        
+        <div class="stats">
+          <div class="card">
+            <strong>Total Balance</strong>
+            <div class="value" id="totalBalance">R0</div>
+          </div>
+          <div class="card">
+            <strong>Active Investment</strong>
+            <div class="value" id="activeInvestment">R0</div>
+          </div>
+          <div class="card">
+            <strong>Daily Income</strong>
+            <div class="value" id="dailyIncome">R0</div>
+          </div>
+          <div class="card">
+            <strong>Total Earned</strong>
+            <div class="value" id="totalEarned">R0</div>
+          </div>
+        </div>
+        
+        <div class="dashboard-grid">
+          <div>
+            <h3><i class="fas fa-chart-bar"></i> Investment Statistics</h3>
+            <div class="card">
+              <p><strong>Current Plan:</strong> <span id="currentPlan">None</span></p>
+              <p><strong>Started:</strong> <span id="planStartDate">-</span></p>
+              <p><strong>Days Remaining:</strong> <span id="daysRemaining">-</span></p>
+              <p><strong>Total Returns:</strong> <span id="totalReturns">R0</span></p>
+              <p><strong>Estimated Completion:</strong> <span id="estimatedCompletion">-</span></p>
+            </div>
+          </div>
+          
+          <div>
+            <h3><i class="fas fa-history"></i> Recent Transactions</h3>
+            <div class="card">
+              <table id="transactionsTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Transactions will be added here dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVESTMENT PLANS -->
+      <section id="plans" style="display:none">
+        <h2><i class="fas fa-coins"></i> Investment Plans</h2>
+        <p>Choose from our long-term investment schemes. Higher investments yield greater returns.</p>
+        
+        <div class="plan-card" data-plan="starter">
+          <h4>Starter Plan</h4>
+          <p>Perfect for new investors. Low risk with consistent returns.</p>
+          <div class="plan-details">
+            <div class="plan-detail">
+              <div class="label">Investment</div>
+              <div class="value">R100</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Daily Income</div>
+              <div class="value">R25</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Duration</div>
+              <div class="value">20 Days</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Total Returns</div>
+              <div class="value">R500</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="plan-card" data-plan="basic">
+          <h4>Basic Plan</h4>
+          <p>Great value for moderate investors. Balanced risk and reward.</p>
+          <div class="plan-details">
+            <div class="plan-detail">
+              <div class="label">Investment</div>
+              <div class="value">R250</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Daily Income</div>
+              <div class="value">R50</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Duration</div>
+              <div class="value">20 Days</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Total Returns</div>
+              <div class="value">R1,000</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="plan-card" data-plan="premium">
+          <h4>Premium Plan</h4>
+          <p>Our most popular plan. Excellent returns for serious investors.</p>
+          <div class="plan-details">
+            <div class="plan-detail">
+              <div class="label">Investment</div>
+              <div class="value">R500</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Daily Income</div>
+              <div class="value">R75</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Duration</div>
+              <div class="value">20 Days</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Total Returns</div>
+              <div class="value">R1,500</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="plan-card" data-plan="advanced">
+          <h4>Advanced Plan</h4>
+          <p>For experienced investors. Higher returns with longer commitment.</p>
+          <div class="plan-details">
+            <div class="plan-detail">
+              <div class="label">Investment</div>
+              <div class="value">R750</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Daily Income</div>
+              <div class="value">R100</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Duration</div>
+              <div class="value">20 Days</div>
+            </div>
+            <div class="plan-detail">
+              <div class="label">Total Returns</div>
+              <div class="value">R2,000</div>
+            </div>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 25px;">
+          <button class="btn btn-success" id="investBtn">
+            <i class="fas fa-lock"></i> Invest Now
+          </button>
+        </div>
+      </section>
+
+      <!-- REFERRAL SECTION -->
+      <section id="referral" style="display:none">
+        <h2><i class="fas fa-user-friends"></i> Referral Program</h2>
+        <p>Invite friends and earn <strong>25%</strong> when they join and deposit, plus <strong>5%</strong> from their referrals.</p>
+        
+        <div class="referral-box">
+          <div>
+            <h3>Your Referral Stats</h3>
+            <p><strong>Direct Referrals:</strong> <span id="directReferrals">0</span></p>
+            <p><strong>Indirect Referrals:</strong> <span id="indirectReferrals">0</span></p>
+            <p><strong>Total Earnings:</strong> <span id="referralEarnings">R0</span></p>
+          </div>
+          
+          <div class="referral-link" id="userReferralLink">
+            <!-- Referral link will be generated here -->
+          </div>
+          
+          <button class="btn copy-btn" id="copyReferralBtn">
+            <i class="fas fa-copy"></i> Copy Link
+          </button>
+        </div>
+        
+        <h3>How It Works</h3>
+        <ol style="padding-left: 20px; margin-top: 15px;">
+          <li>Share your unique referral link with friends and colleagues</li>
+          <li>When they sign up using your link, they become your direct referral</li>
+          <li>You earn 25% when they make their first deposit</li>
+          <li>You earn 5% when people they refer make deposits</li>
+          <li>Track your referral earnings in real-time</li>
+        </ol>
+      </section>
+
+      <!-- WITHDRAW SECTION -->
+      <section id="withdraw" style="display:none">
+        <h2><i class="fas fa-money-check"></i> Withdraw Funds</h2>
+        
+        <div class="stats">
+          <div class="card">
+            <strong>Available Balance</strong>
+            <div class="value" id="availableBalance">R0</div>
+          </div>
+          <div class="card">
+            <strong>Min. Withdrawal</strong>
+            <div class="value">R250</div>
+          </div>
+          <div class="card">
+            <strong>Processing Fee</strong>
+            <div class="value">12%</div>
+          </div>
+        </div>
+        
+        <form id="withdrawForm">
+          <label>Amount (Min R250):</label>
+          <input type="number" min="250" id="withdrawAmount" placeholder="Enter amount" required>
+          
+          <label>Payment Method:</label>
+          <select id="paymentMethod" required>
+            <option value="">Select payment method</option>
+            <option value="bank">Bank Transfer</option>
+            <option value="paypal">PayPal</option>
+            <option value="crypto">Cryptocurrency</option>
+          </select>
+          
+          <label>Bank Details:</label>
+          <input type="text" id="bankDetails" placeholder="Bank + Account Number" required>
+          
+          <button type="submit" class="btn">
+            <i class="fas fa-paper-plane"></i> Request Withdrawal
+          </button>
+          
+          <p style="margin-top: 15px; font-size: 14px;">
+            <i class="fas fa-info-circle"></i> Note: Withdrawals are processed within 30 minutes to 24 hours. 
+            A 12% processing fee applies to all withdrawals.
+          </p>
+        </form>
+      </section>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="admin" style="display:none">
+        <h2><i class="fas fa-user-shield"></i> Admin Dashboard</h2>
+
+        <div class="stats">
+          <div class="card">
+            <strong>Total Users</strong>
+            <div class="value" id="totalUsers">0</div>
+          </div>
+          <div class="card">
+            <strong>Total Deposits</strong>
+            <div class="value" id="totalDeposits">R0</div>
+          </div>
+          <div class="card">
+            <strong>Total Withdrawals</strong>
+            <div class="value" id="totalWithdrawals">R0</div>
+          </div>
+          <div class="card">
+            <strong>Pending Withdrawals</strong>
+            <div class="value" id="pendingWithdrawals">0</div>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <div>
+            <h3><i class="fas fa-money-bill-wave"></i> Pending Deposits</h3>
+            <div class="card">
+              <table id="pendingDepositsTable">
+                <thead>
+                  <tr><th>User</th><th>Amount</th><th>Proof</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  <!-- Pending deposits will be added here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3><i class="fas fa-hand-holding-usd"></i> Pending Withdrawals</h3>
+            <div class="card">
+              <table id="pendingWithdrawalsTable">
+                <thead>
+                  <tr><th>User</th><th>Amount</th><th>Wallet</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  <!-- Pending withdrawals will be added here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 25px;">
+          <h3><i class="fas fa-users"></i> All Users</h3>
+          <div class="card">
+            <table id="allUsersTable">
+              <thead>
+                <tr><th>Email</th><th>Balance</th><th>Active Plan</th><th>Total Earned</th></tr>
+              </thead>
+              <tbody>
+                <!-- All users will be listed here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- OWNER SETTINGS -->
+      <section id="owner" style="display:none">
+        <h2><i class="fas fa-cog"></i> Owner Settings</h2>
+        <p>Customize your platform settings and owner details below.</p>
+        
+        <div class="owner-settings">
+          <form id="ownerForm">
+            <h3><i class="fas fa-building"></i> Platform Information</h3>
+            
+            <div class="owner-field">
+              <label for="platformName">Platform Name:</label>
+              <input type="text" id="platformNameInput" value="Brokers Investment Platform" required>
+            </div>
+            
+            <div class="owner-field">
+              <label for="platformDomain">Platform Domain:</label>
+              <input type="text" id="platformDomain" value="brokers.co.za" required>
+            </div>
+            
+            <div class="owner-field">
+              <label for="platformCurrency">Currency Symbol:</label>
+              <input type="text" id="platformCurrency" value="R" maxlength="3" required>
+            </div>
+            
+            <h3><i class="fas fa-user-tie"></i> Owner Details</h3>
+            
+            <div class="owner-field">
+              <label for="ownerName">Owner Name:</label>
+              <input type="text" id="ownerName" placeholder="Enter your name">
+            </div>
+            
+            <div class="owner-field">
+              <label for="ownerEmail">Contact Email:</label>
+              <input type="email" id="ownerEmail" placeholder="your@email.com">
+            </div>
+            
+            <div class="owner-field">
+              <label for="ownerPhone">Contact Phone:</label>
+              <input type="tel" id="ownerPhone" placeholder="+27 123 456 7890">
+            </div>
+            
+            <h3><i class="fas fa-money-bill-wave"></i> Financial Settings</h3>
+            
+            <div class="owner-field">
+              <label for="directReferralBonus">Direct Referral Bonus (%):</label>
+              <input type="number" id="directReferralBonus" value="25" min="0" max="100" required>
+            </div>
+            
+            <div class="owner-field">
+              <label for="indirectReferralBonus">Indirect Referral Bonus (%):</label>
+              <input type="number" id="indirectReferralBonus" value="5" min="0" max="100" required>
+            </div>
+            
+            <div class="owner-field">
+              <label for="withdrawalFee">Withdrawal Fee (%):</label>
+              <input type="number" id="withdrawalFee" value="12" min="0" max="30" required>
+            </div>
+            
+            <div class="owner-field">
+              <label for="minWithdrawal">Minimum Withdrawal:</label>
+              <input type="number" id="minWithdrawal" value="250" required>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+              <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Settings
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // DOM Elements
+    const authPage = document.getElementById('authPage');
+    const appContainer = document.getElementById('appContainer');
+    const signupBox = document.getElementById('signupBox');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const showSignup = document.getElementById('showSignup');
+    const showLogin = document.getElementById('showLogin');
+    const notification = document.getElementById('notification');
+    
+    // User data
+    let currentUser = null;
+    let users = [];
+    let transactions = [];
+    let pendingDeposits = [];
+    let pendingWithdrawals = [];
+    
+    // Platform settings
+    let platformSettings = {
+      name: "Brokers Investment Platform",
+      domain: "brokers.co.za",
+      currency: "R",
+      owner: {
+        name: "",
+        email: "",
+        phone: ""
+      },
+      referral: {
+        direct: 25,
+        indirect: 5
+      },
+      withdrawal: {
+        fee: 12,
+        min: 250
+      }
+    };
+    
+    // Generate unique referral link for the platform
+    const platformReferralLink = "https://brokers.co.za?ref=PLATFORM_OWNER";
+    
+    // Initialize with an admin user (you)
+    const adminUser = {
+      id: "admin_001",
+      name: "Platform Owner",
+      email: "owner@brokers.co.za",
+      phone: "+27 123 456 7890",
+      password: "Admin@1234", // In a real app, this would be hashed
+      balance: 0,
+      investment: 0,
+      referralCode: "OWNER_REF",
+      isAdmin: true,
+      isOwner: true,
+      referrals: [],
+      transactions: []
+    };
+    
+    users.push(adminUser);
+    
+    // Password visibility toggle
+    const setupPasswordToggle = (passwordField, toggleButton) => {
+      toggleButton.addEventListener('click', () => {
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        toggleButton.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+      });
+    };
+    
+    // Initialize password toggles
+    setupPasswordToggle(document.getElementById('loginPassword'), document.getElementById('toggleLoginPassword'));
+    setupPasswordToggle(document.getElementById('signupPassword'), document.getElementById('toggleSignupPassword'));
+    setupPasswordToggle(document.getElementById('signupConfirmPassword'), document.getElementById('toggleConfirmPassword'));
+    
+    // Validate email format
+    function validateEmail(email) {
+      const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      return re.test(String(email).toLowerCase());
+    }
+    
+    // Validate phone number format (basic international format)
+    function validatePhone(phone) {
+      const re = /^\+?[0-9\s-]{10,}$/;
+      return re.test(phone);
+    }
+    
+    // Validate password strength
+    function validatePassword(password) {
+      // Minimum 8 and maximum 16 characters, at least one uppercase letter, 
+      // one lowercase letter, one number and one special character
+      const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,16}$/;
+      return re.test(password);
+    }
+    
+    // Password strength meter
+    const passwordStrength = document.getElementById('passwordStrength');
+    const signupPassword = document.getElementById('signupPassword');
+    
+    signupPassword.addEventListener('input', () => {
+      const password = signupPassword.value;
+      let strength = 0;
+      
+      // Length check
+      if (password.length >= 8) strength += 25;
+      if (password.length >= 12) strength += 15;
+      
+      // Character diversity
+      if (/[A-Z]/.test(password)) strength += 20;
+      if (/[a-z]/.test(password)) strength += 20;
+      if (/\d/.test(password)) strength += 20;
+      if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+      
+      // Update strength meter
+      passwordStrength.style.width = `${strength}%`;
+      
+      // Update color based on strength
+      if (strength < 50) {
+        passwordStrength.className = 'password-strength-meter strength-weak';
+      } else if (strength < 80) {
+        passwordStrength.className = 'password-strength-meter strength-medium';
+      } else {
+        passwordStrength.className = 'password-strength-meter strength-strong';
+      }
+    });
+    
+    // Toggle between login and signup
+    showSignup.addEventListener('click', (e) => {
+      e.preventDefault();
+      signupBox.style.display = 'block';
+      document.querySelector('.auth-box:first-child').style.display = 'none';
+    });
+    
+    showLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      signupBox.style.display = 'none';
+      document.querySelector('.auth-box:first-child').style.display = 'block';
+    });
+    
+    // Show notification
+    function showNotification(message, isError = false) {
+      notification.textContent = message;
+      notification.classList.remove('error');
+      
+      if (isError) {
+        notification.classList.add('error');
+      }
+      
+      notification.classList.add('show');
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Generate a unique referral code
+    function generateReferralCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let result = '';
+      for (let i = 0; i < 8; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
+    
+    // Generate a unique referral link
+    function generateReferralLink(code) {
+      return `${window.location.href.split('?')[0]}?ref=${code}`;
+    }
+    
+    // Check if email already exists
+    function emailExists(email) {
+      return users.some(user => user.email === email);
+    }
+    
+    // Check if phone already exists
+    function phoneExists(phone) {
+      return users.some(user => user.phone === phone);
+    }
+    
+    // Form validation and submission
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      // Simple validation
+      if (!email || !password) {
+        showNotification('Please fill in all fields', true);
+        return;
+      }
+      
+      // Find user
+      const user = users.find(u => u.email === email && u.password === password);
+      
+      if (!user) {
+        showNotification('Invalid email or password', true);
+        return;
+      }
+      
+      // Simulate login process
+      showNotification('Logging in...');
+      
+      setTimeout(() => {
+        currentUser = user;
+        
+        // Hide auth page, show app container
+        authPage.style.display = 'none';
+        appContainer.style.display = 'block';
+        
+        // Update user email in dashboard
+        document.getElementById('userEmail').textContent = user.email;
+        
+        // Show/hide admin/owner sections based on user role
+        if (user.isOwner) {
+          document.getElementById('ownerNavItem').style.display = 'block';
+          document.getElementById('adminNavItem').style.display = 'block';
+        } else if (user.isAdmin) {
+          document.getElementById('adminNavItem').style.display = 'block';
+        }
+        
+        // Initialize platform functionality
+        initPlatform();
+        
+        showNotification('Login successful! Welcome back.');
+      }, 1500);
+    });
+    
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const phone = document.getElementById('signupPhone').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+      const termsAgreed = document.getElementById('termsAgreement').checked;
+      
+      // Reset error messages
+      document.querySelectorAll('.email-error, .phone-error, .password-error, .confirm-error').forEach(el => {
+        el.style.display = 'none';
+      });
+      
+      // Validation
+      let isValid = true;
+      
+      if (!name) {
+        showNotification('Please enter your full name', true);
+        isValid = false;
+      }
+      
+      if (!validateEmail(email)) {
+        document.querySelector('.email-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (emailExists(email)) {
+        showNotification('Email already registered', true);
+        isValid = false;
+      }
+      
+      if (!validatePhone(phone)) {
+        document.querySelector('.phone-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (phoneExists(phone)) {
+        showNotification('Phone number already registered', true);
+        isValid = false;
+      }
+      
+      if (!validatePassword(password)) {
+        document.querySelector('.password-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (password !== confirmPassword) {
+        document.querySelector('.confirm-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (!termsAgreed) {
+        showNotification('You must agree to the terms and conditions', true);
+        isValid = false;
+      }
+      
+      if (!isValid) return;
+      
+      // Generate referral code
+      const referralCode = generateReferralCode();
+      
+      // Create new user
+      const newUser = {
+        id: 'user_' + Date.now(),
+        name,
+        email,
+        phone,
+        password, // In a real app, this would be hashed
+        balance: 0,
+        investment: 0,
+        referralCode,
+        isAdmin: false,
+        isOwner: false,
+        referrals: [],
+        transactions: [],
+        createdAt: new Date()
+      };
+      
+      // Check for referral parameter in URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const referralParam = urlParams.get('ref');
+      
+      if (referralParam) {
+        const referrer = users.find(u => u.referralCode === referralParam);
+        if (referrer) {
+          newUser.referredBy = referrer.id;
+          referrer.referrals.push({
+            userId: newUser.id,
+            type: 'direct',
+            date: new Date()
+          });
+        }
+      }
+      
+      // Simulate signup process
+      showNotification('Creating your account...');
+      
+      setTimeout(() => {
+        // Add user to database
+        users.push(newUser);
+        currentUser = newUser;
+        
+        // Hide auth page, show app container
+        authPage.style.display = 'none';
+        appContainer.style.display = 'block';
+        
+        // Update user email in dashboard
+        document.getElementById('userEmail').textContent = newUser.email;
+        
+        // Initialize platform functionality
+        initPlatform();
+        
+        showNotification('Account created successfully! Welcome to our platform.');
+      }, 2000);
+    });
+    
+    // Initialize platform functionality
+    function initPlatform() {
+      if (!currentUser) return;
+      
+      // Navigation functionality
+      const navLinks = document.querySelectorAll('nav a');
+      const sections = document.querySelectorAll('main > section');
+      const menuBtn = document.getElementById('menuBtn');
+      const mainNav = document.getElementById('mainNav');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const copyReferralBtn = document.getElementById('copyReferralBtn');
+      const withdrawForm = document.getElementById('withdrawForm');
+      const ownerForm = document.getElementById('ownerForm');
+      const investBtn = document.getElementById('investBtn');
+      
+      // Update user dashboard
+      updateDashboard();
+      
+      // Generate and display referral link
+      const referralLink = generateReferralLink(currentUser.referralCode);
+      document.getElementById('userReferralLink').textContent = referralLink;
+      
+      // Calculate referral stats
+      updateReferralStats();
+      
+      // Set up plan selection
+      setupPlanSelection();
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Remove active class from all links
+          navLinks.forEach(l => l.classList.remove('active'));
+          
+          // Add active class to clicked link
+          this.classList.add('active');
+          
+          // Hide all sections
+          sections.forEach(section => {
+            section.style.display = 'none';
+          });
+          
+          // Show target section
+          const targetId = this.getAttribute('href');
+          document.querySelector(targetId).style.display = 'block';
+          
+          // Close mobile menu
+          mainNav.classList.remove('show');
+          
+          // Update specific sections if needed
+          if (targetId === '#admin') {
+            updateAdminDashboard();
+          } else if (targetId === '#owner') {
+            loadOwnerSettings();
+          }
+        });
+      });
+      
+      // Mobile menu toggle
+      if (menuBtn) {
+        menuBtn.addEventListener('click', function() {
+          mainNav.classList.toggle('show');
+        });
+      }
+      
+      // Logout functionality
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+          // Hide app container, show auth page
+          appContainer.style.display = 'none';
+          authPage.style.display = 'block';
+          currentUser = null;
+          showNotification('You have been logged out successfully.');
+        });
+      }
+      
+      // Copy referral link
+      if (copyReferralBtn) {
+        copyReferralBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const link = document.getElementById('userReferralLink').textContent;
+          const textArea = document.createElement('textarea');
+          textArea.value = link;
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          
+          showNotification('Referral link copied to clipboard!');
+        });
+      }
+      
+      // Withdraw form submission
+      if (withdrawForm) {
+        withdrawForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const amount = parseFloat(document.getElementById('withdrawAmount').value);
+          const paymentMethod = document.getElementById('paymentMethod').value;
+          const bankDetails = document.getElementById('bankDetails').value;
+          
+          if (amount < platformSettings.withdrawal.min) {
+            showNotification(`Minimum withdrawal is ${platformSettings.currency}${platformSettings.withdrawal.min}`, true);
+            return;
+          }
+          
+          if (amount > currentUser.balance) {
+            showNotification('Insufficient balance', true);
+            return;
+          }
+          
+          // Create withdrawal request
+          const withdrawal = {
+            id: 'withdraw_' + Date.now(),
+            userId: currentUser.id,
+            amount,
+            fee: amount * (platformSettings.withdrawal.fee / 100),
+            netAmount: amount - (amount * (platformSettings.withdrawal.fee / 100)),
+            paymentMethod,
+            bankDetails,
+            status: 'pending',
+            date: new Date()
+          };
+          
+          pendingWithdrawals.push(withdrawal);
+          
+          // Add to transactions
+          currentUser.transactions.push({
+            type: 'withdrawal_request',
+            amount: -amount,
+            date: new Date(),
+            description: 'Withdrawal request'
+          });
+          
+          // Update balance
+          currentUser.balance -= amount;
+          
+          showNotification('Withdrawal request submitted successfully!');
+          this.reset();
+          updateDashboard();
+        });
+      }
+      
+      // Owner settings form
+      if (ownerForm && currentUser.isOwner) {
+        ownerForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Update platform settings
+          platformSettings.name = document.getElementById('platformNameInput').value;
+          platformSettings.domain = document.getElementById('platformDomain').value;
+          platformSettings.currency = document.getElementById('platformCurrency').value;
+          
+          platformSettings.owner = {
+            name: document.getElementById('ownerName').value,
+            email: document.getElementById('ownerEmail').value,
+            phone: document.getElementById('ownerPhone').value
+          };
+          
+          platformSettings.referral.direct = parseInt(document.getElementById('directReferralBonus').value);
+          platformSettings.referral.indirect = parseInt(document.getElementById('indirectReferralBonus').value);
+          
+          platformSettings.withdrawal.fee = parseInt(document.getElementById('withdrawalFee').value);
+          platformSettings.withdrawal.min = parseInt(document.getElementById('minWithdrawal').value);
+          
+          // Update platform name display
+          document.getElementById('platformName').textContent = platformSettings.name;
+          
+          showNotification('Platform settings updated successfully!');
+        });
+      }
+      
+      // Initialize dashboard as active
+      document.querySelector('#dashboard').style.display = 'block';
+    }
+    
+    // Update user dashboard
+    function updateDashboard() {
+      if (!currentUser) return;
+      
+      // Update balances
+      document.getElementById('totalBalance').textContent = `${platformSettings.currency}${currentUser.balance.toFixed(2)}`;
+      document.getElementById('activeInvestment').textContent = `${platformSettings.currency}${currentUser.investment.toFixed(2)}`;
+      document.getElementById('dailyIncome').textContent = `${platformSettings.currency}${calculateDailyIncome().toFixed(2)}`;
+      document.getElementById('totalEarned').textContent = `${platformSettings.currency}${calculateTotalEarned().toFixed(2)}`;
+      document.getElementById('availableBalance').textContent = `${platformSettings.currency}${currentUser.balance.toFixed(2)}`;
+      
+      // Update investment info
+      updateInvestmentInfo();
+      
+      // Update transactions
+      updateTransactions();
+    }
+    
+    // Calculate daily income based on investment
+    function calculateDailyIncome() {
+      if (!currentUser || currentUser.investment <= 0) return 0;
+      
+      // Simple calculation - in a real app this would be more complex
+      if (currentUser.investment >= 750) return 100; // Advanced plan
+      if (currentUser.investment >= 500) return 75;  // Premium plan
+      if (currentUser.investment >= 250) return 50;  // Basic plan
+      if (currentUser.investment >= 100) return 25;  // Starter plan
+      
+      return 0;
+    }
+    
+    // Calculate total earned from all transactions
+    function calculateTotalEarned() {
+      if (!currentUser) return 0;
+      
+      let total = 0;
+      currentUser.transactions.forEach(tx => {
+        if (tx.amount > 0) {
+          total += tx.amount;
+        }
+      });
+      
+      return total;
+    }
+    
+    // Update investment information
+    function updateInvestmentInfo() {
+      if (!currentUser) return;
+      
+      if (currentUser.investment <= 0) {
+        document.getElementById('currentPlan').textContent = 'None';
+        document.getElementById('planStartDate').textContent = '-';
+        document.getElementById('daysRemaining').textContent = '-';
+        document.getElementById('totalReturns').textContent = `${platformSettings.currency}0`;
+        document.getElementById('estimatedCompletion').textContent = '-';
+        return;
+      }
+      
+      // Simple implementation - in a real app this would use actual dates
+      let planName = '';
+      let dailyIncome = 0;
+      let duration = 20; // days
+      
+      if (currentUser.investment >= 750) {
+        planName = 'Advanced (R750)';
+        dailyIncome = 100;
+      } else if (currentUser.investment >= 500) {
+        planName = 'Premium (R500)';
+        dailyIncome = 75;
+      } else if (currentUser.investment >= 250) {
+        planName = 'Basic (R250)';
+        dailyIncome = 50;
+      } else if (currentUser.investment >= 100) {
+        planName = 'Starter (R100)';
+        dailyIncome = 25;
+      }
+      
+      document.getElementById('currentPlan').textContent = planName;
+      document.getElementById('planStartDate').textContent = new Date().toLocaleDateString();
+      document.getElementById('daysRemaining').textContent = duration;
+      document.getElementById('totalReturns').textContent = `${platformSettings.currency}${(dailyIncome * duration).toFixed(2)}`;
+      
+      const completionDate = new Date();
+      completionDate.setDate(completionDate.getDate() + duration);
+      document.getElementById('estimatedCompletion').textContent = completionDate.toLocaleDateString();
+    }
+    
+    // Update transactions table
+    function updateTransactions() {
+      if (!currentUser) return;
+      
+      const tbody = document.querySelector('#transactionsTable tbody');
+      tbody.innerHTML = '';
+      
+      // Sort transactions by date (newest first)
+      const sortedTransactions = [...currentUser.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      // Show only the last 5 transactions
+      const recentTransactions = sortedTransactions.slice(0, 5);
+      
+      recentTransactions.forEach(tx => {
+        const row = document.createElement('tr');
+        
+        const dateCell = document.createElement('td');
+        dateCell.textContent = new Date(tx.date).toLocaleDateString();
+        
+        const descCell = document.createElement('td');
+        descCell.textContent = tx.description || tx.type.replace('_', ' ');
+        
+        const amountCell = document.createElement('td');
+        amountCell.textContent = `${tx.amount > 0 ? '+' : ''}${platformSettings.currency}${tx.amount.toFixed(2)}`;
+        amountCell.style.color = tx.amount > 0 ? '#4caf50' : '#e53935';
+        
+        row.appendChild(dateCell);
+        row.appendChild(descCell);
+        row.appendChild(amountCell);
+        
+        tbody.appendChild(row);
+      });
+    }
+    
+    // Update referral stats
+    function updateReferralStats() {
+      if (!currentUser) return;
+      
+      const directReferrals = currentUser.referrals.filter(r => r.type === 'direct').length;
+      const indirectReferrals = currentUser.referrals.filter(r => r.type === 'indirect').length;
+      
+      // Calculate referral earnings (25% of direct referrals' deposits, 5% of indirect)
+      let earnings = 0;
+      currentUser.referrals.forEach(ref => {
+        const referredUser = users.find(u => u.id === ref.userId);
+        if (referredUser) {
+          const depositTx = referredUser.transactions.find(tx => tx.type === 'deposit');
+          if (depositTx) {
+            earnings += depositTx.amount * (ref.type === 'direct' ? 
+              platformSettings.referral.direct / 100 : 
+              platformSettings.referral.indirect / 100);
+          }
+        }
+      });
+      
+      document.getElementById('directReferrals').textContent = directReferrals;
+      document.getElementById('indirectReferrals').textContent = indirectReferrals;
+      document.getElementById('referralEarnings').textContent = `${platformSettings.currency}${earnings.toFixed(2)}`;
+    }
+    
+    // Set up plan selection
+    function setupPlanSelection() {
+      const planCards = document.querySelectorAll('.plan-card');
+      
+      planCards.forEach(card => {
+        card.addEventListener('click', function() {
+          // Remove selected class from all cards
+          planCards.forEach(c => c.classList.remove('selected'));
+          
+          // Add selected class to clicked card
+          this.classList.add('selected');
+        });
+      });
+      
+      // Invest button
+      const investBtn = document.getElementById('investBtn');
+      if (investBtn) {
+        investBtn.addEventListener('click', function() {
+          const selectedCard = document.querySelector('.plan-card.selected');
+          if (!selectedCard) {
+            showNotification('Please select an investment plan', true);
+            return;
+          }
+          
+          const plan = selectedCard.dataset.plan;
+          let amount = 0;
+          
+          switch (plan) {
+            case 'starter': amount = 100; break;
+            case 'basic': amount = 250; break;
+            case 'premium': amount = 500; break;
+            case 'advanced': amount = 750; break;
+          }
+          
+          if (currentUser.balance < amount) {
+            showNotification('Insufficient balance. Please recharge first.', true);
+            return;
+          }
+          
+          // Deduct investment amount
+          currentUser.balance -= amount;
+          currentUser.investment = amount;
+          
+          // Add transaction
+          currentUser.transactions.push({
+            type: 'investment',
+            amount: -amount,
+            date: new Date(),
+            description: `Invested in ${plan} plan`
+          });
+          
+          showNotification(`Successfully invested ${platformSettings.currency}${amount} in ${plan} plan`);
+          updateDashboard();
+        });
+      }
+    }
+    
+    // Update admin dashboard
+    function updateAdminDashboard() {
+      if (!currentUser || (!currentUser.isAdmin && !currentUser.isOwner)) return;
+      
+      // Update stats
+      document.getElementById('totalUsers').textContent = users.length;
+      
+      const totalDeposits = users.reduce((sum, user) => {
+        return sum + user.transactions
+          .filter(tx => tx.type === 'deposit')
+          .reduce((userSum, tx) => userSum + tx.amount, 0);
+      }, 0);
+      
+      document.getElementById('totalDeposits').textContent = `${platformSettings.currency}${totalDeposits.toFixed(2)}`;
+      
+      const totalWithdrawals = pendingWithdrawals
+        .filter(w => w.status === 'completed')
+        .reduce((sum, w) => sum + w.amount, 0);
+      
+      document.getElementById('totalWithdrawals').textContent = `${platformSettings.currency}${totalWithdrawals.toFixed(2)}`;
+      
+      document.getElementById('pendingWithdrawals').textContent = pendingWithdrawals.filter(w => w.status === 'pending').length;
+      
+      // Update pending deposits table
+      const depositsTbody = document.querySelector('#pendingDepositsTable tbody');
+      depositsTbody.innerHTML = '';
+      
+      pendingDeposits.forEach(deposit => {
+        const user = users.find(u => u.id === deposit.userId);
+        if (!user) return;
+        
+        const row = document.createElement('tr');
+        
+        const emailCell = document.createElement('td');
+        emailCell.textContent = user.email;
+        
+        const amountCell = document.createElement('td');
+        amountCell.textContent = `${platformSettings.currency}${deposit.amount.toFixed(2)}`;
+        
+        const proofCell = document.createElement('td');
+        const proofLink = document.createElement('a');
+        proofLink.href = '#';
+        proofLink.textContent = 'View';
+        proofLink.style.color = 'var(--primary)';
+        proofCell.appendChild(proofLink);
+        
+        const actionCell = document.createElement('td');
+        const approveBtn = document.createElement('button');
+        approveBtn.className = 'btn btn-success btn-sm';
+        approveBtn.textContent = 'Approve';
+        approveBtn.addEventListener('click', () => approveDeposit(deposit.id));
+        actionCell.appendChild(approveBtn);
+        
+        row.appendChild(emailCell);
+        row.appendChild(amountCell);
+        row.appendChild(proofCell);
+        row.appendChild(actionCell);
+        
+        depositsTbody.appendChild(row);
+      });
+      
+      // Update pending withdrawals table
+      const withdrawalsTbody = document.querySelector('#pendingWithdrawalsTable tbody');
+      withdrawalsTbody.innerHTML = '';
+      
+      pendingWithdrawals
+        .filter(w => w.status === 'pending')
+        .forEach(withdrawal => {
+          const user = users.find(u => u.id === withdrawal.userId);
+          if (!user) return;
+          
+          const row = document.createElement('tr');
+          
+          const emailCell = document.createElement('td');
+          emailCell.textContent = user.email;
+          
+          const amountCell = document.createElement('td');
+          amountCell.textContent = `${platformSettings.currency}${withdrawal.amount.toFixed(2)}`;
+          
+          const walletCell = document.createElement('td');
+          walletCell.textContent = withdrawal.bankDetails;
+          
+          const actionCell = document.createElement('td');
+          const approveBtn = document.createElement('button');
+          approveBtn.className = 'btn btn-danger btn-sm';
+          approveBtn.textContent = 'Mark Paid';
+          approveBtn.addEventListener('click', () => approveWithdrawal(withdrawal.id));
+          actionCell.appendChild(approveBtn);
+          
+          row.appendChild(emailCell);
+          row.appendChild(amountCell);
+          row.appendChild(walletCell);
+          row.appendChild(actionCell);
+          
+          withdrawalsTbody.appendChild(row);
+        });
+      
+      // Update all users table
+      const usersTbody = document.querySelector('#allUsersTable tbody');
+      usersTbody.innerHTML = '';
+      
+      users.forEach(user => {
+        if (user.isAdmin || user.isOwner) return; // Skip admin/owner from listing
+        
+        const row = document.createElement('tr');
+        
+        const emailCell = document.createElement('td');
+        emailCell.textContent = user.email;
+        
+        const balanceCell = document.createElement('td');
+        balanceCell.textContent = `${platformSettings.currency}${user.balance.toFixed(2)}`;
+        
+        const planCell = document.createElement('td');
+        planCell.textContent = user.investment > 0 ? `${platformSettings.currency}${user.investment.toFixed(2)}` : 'None';
+        
+        const earnedCell = document.createElement('td');
+        earnedCell.textContent = `${platformSettings.currency}${calculateTotalEarnedForUser(user).toFixed(2)}`;
+        
+        row.appendChild(emailCell);
+        row.appendChild(balanceCell);
+        row.appendChild(planCell);
+        row.appendChild(earnedCell);
+        
+        usersTbody.appendChild(row);
+      });
+    }
+    
+    // Calculate total earned for a specific user
+    function calculateTotalEarnedForUser(user) {
+      if (!user) return 0;
+      
+      let total = 0;
+      user.transactions.forEach(tx => {
+        if (tx.amount > 0) {
+          total += tx.amount;
+        }
+      });
+      
+      return total;
+    }
+    
+    // Approve deposit
+    function approveDeposit(depositId) {
+      const depositIndex = pendingDeposits.findIndex(d => d.id === depositId);
+      if (depositIndex === -1) return;
+      
+      const deposit = pendingDeposits[depositIndex];
+      const user = users.find(u => u.id === deposit.userId);
+      if (!user) return;
+      
+      // Add to user balance
+      user.balance += deposit.amount;
+      
+      // Add transaction
+      user.transactions.push({
+        type: 'deposit',
+        amount: deposit.amount,
+        date: new Date(),
+        description: 'Deposit approved'
+      });
+      
+      // Check if this user was referred by someone
+      if (user.referredBy) {
+        const referrer = users.find(u => u.id === user.referredBy);
+        if (referrer) {
+          // Add referral bonus to referrer
+          const bonusAmount = deposit.amount * (platformSettings.referral.direct / 100);
+          referrer.balance += bonusAmount;
+          
+          referrer.transactions.push({
+            type: 'referral_bonus',
+            amount: bonusAmount,
+            date: new Date(),
+            description: `Direct referral bonus from ${user.email}`
+          });
+          
+          // Check if referrer was referred by someone (indirect referral)
+          if (referrer.referredBy) {
+            const indirectReferrer = users.find(u => u.id === referrer.referredBy);
+            if (indirectReferrer) {
+              const indirectBonus = deposit.amount * (platformSettings.referral.indirect / 100);
+              indirectReferrer.balance += indirectBonus;
+              
+              indirectReferrer.transactions.push({
+                type: 'referral_bonus',
+                amount: indirectBonus,
+                date: new Date(),
+                description: `Indirect referral bonus from ${user.email}`
+              });
+              
+              // Add to indirect referrals
+              indirectReferrer.referrals.push({
+                userId: user.id,
+                type: 'indirect',
+                date: new Date()
+              });
+            }
+          }
+        }
+      }
+      
+      // Remove from pending deposits
+      pendingDeposits.splice(depositIndex, 1);
+      
+      showNotification('Deposit approved successfully!');
+      updateAdminDashboard();
+      
+      // If the current user is the one who got the deposit, update their dashboard
+      if (currentUser.id === user.id) {
+        updateDashboard();
+        updateReferralStats();
+      }
+    }
+    
+    // Approve withdrawal
+    function approveWithdrawal(withdrawalId) {
+      const withdrawalIndex = pendingWithdrawals.findIndex(w => w.id === withdrawalId);
+      if (withdrawalIndex === -1) return;
+      
+      // Mark as completed
+      pendingWithdrawals[withdrawalIndex].status = 'completed';
+      
+      showNotification('Withdrawal marked as paid!');
+      updateAdminDashboard();
+    }
+    
+    // Load owner settings
+    function loadOwnerSettings() {
+      if (!currentUser || !currentUser.isOwner) return;
+      
+      document.getElementById('platformNameInput').value = platformSettings.name;
+      document.getElementById('platformDomain').value = platformSettings.domain;
+      document.getElementById('platformCurrency').value = platformSettings.currency;
+      
+      document.getElementById('ownerName').value = platformSettings.owner.name;
+      document.getElementById('ownerEmail').value = platformSettings.owner.email;
+      document.getElementById('ownerPhone').value = platformSettings.owner.phone;
+      
+      document.getElementById('directReferralBonus').value = platformSettings.referral.direct;
+      document.getElementById('indirectReferralBonus').value = platformSettings.referral.indirect;
+      
+      document.getElementById('withdrawalFee').value = platformSettings.withdrawal.fee;
+      document.getElementById('minWithdrawal').value = platformSettings.withdrawal.min;
+    }
+    
+    // Initialize with a sample deposit for testing
+    pendingDeposits.push({
+      id: 'deposit_001',
+      userId: 'admin_001',
+      amount: 1000,
+      proof: 'sample_proof.jpg',
+      date: new Date()
+    });
+    
+    // Initialize with a sample withdrawal for testing
+    pendingWithdrawals.push({
+      id: 'withdraw_001',
+      userId: 'admin_001',
+      amount: 500,
+      fee: 60,
+      netAmount: 440,
+      paymentMethod: 'bank',
+      bankDetails: 'Capitec - 1234567890',
+      status: 'pending',
+      date: new Date()
+    });
+    
+    // Initialize with some sample users for testing
+    users.push({
+      id: 'user_001',
+      name: 'John Doe',
+      email: 'john.doe@example.com',
+      phone: '+27 123 456 7890',
+      password: 'User@1234',
+      balance: 500,
+      investment: 250,
+      referralCode: 'JOHNDOE',
+      isAdmin: false,
+      isOwner: false,
+      referredBy: 'admin_001',
+      referrals: [],
+      transactions: [
+        { type: 'deposit', amount: 500, date: new Date(), description: 'Initial deposit' },
+        { type: 'investment', amount: -250, date: new Date(), description: 'Invested in Basic plan' }
+      ],
+      createdAt: new Date()
+    });
+    
+    users.push({
+      id: 'user_002',
+      name: 'Jane Smith',
+      email: 'jane.smith@example.com',
+      phone: '+27 987 654 3210',
+      password: 'User@1234',
+      balance: 1000,
+      investment: 500,
+      referralCode: 'JANESMITH',
+      isAdmin: false,
+      isOwner: false,
+      referredBy: 'user_001',
+      referrals: [],
+      transactions: [
+        { type: 'deposit', amount: 1000, date: new Date(), description: 'Initial deposit' },
+        { type: 'investment', amount: -500, date: new Date(), description: 'Invested in Premium plan' }
+      ],
+      createdAt: new Date()
+    });
+    
+    // Add these users to the admin's referrals
+    adminUser.referrals.push({
+      userId: 'user_001',
+      type: 'direct',
+      date: new Date()
+    });
+    
+    adminUser.referrals.push({
+      userId: 'user_002',
+      type: 'indirect',
+      date: new Date()
+    });
+  </script>
+</body>
+</html>
